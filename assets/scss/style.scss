@@ -1,0 +1,515 @@
+// ============================================
+// VARIABLES - Modern Design System
+// ============================================
+$primary: #2d6a4f;
+$primary-light: #52b788;
+$primary-dark: #1b4332;
+$accent: #f77f00;
+$accent-light: #fcbf49;
+
+$bg-main: #f8f9fa;
+$bg-card: #ffffff;
+$bg-form: #ffffff;
+
+$text-primary: #212529;
+$text-secondary: #6c757d;
+$text-light: #adb5bd;
+
+$border-color: #e9ecef;
+$border-radius-sm: 8px;
+$border-radius-md: 12px;
+$border-radius-lg: 20px;
+$border-radius-xl: 30px;
+
+$shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+$shadow-md: 0 4px 20px rgba(0,0,0,0.10);
+$shadow-lg: 0 8px 40px rgba(0,0,0,0.13);
+$shadow-accent: 0 4px 20px rgba(247, 127, 0, 0.15);
+
+$transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+$font-display: 'Sora', 'Segoe UI', sans-serif;
+$font-body: 'Inter', 'Segoe UI', sans-serif;
+
+// ============================================
+// RESET & BASE
+// ============================================
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: $bg-main;
+    color: $text-primary;
+    font-family: $font-body;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+
+    // Subtle background pattern
+    background-image:
+        radial-gradient(circle at 20% 10%, rgba($primary-light, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 90%, rgba($accent-light, 0.08) 0%, transparent 50%);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: $transition;
+}
+
+ul {
+    padding: 0;
+    list-style: none;
+}
+
+// ============================================
+// HEADER / PAGE TITLE
+// ============================================
+h1, h2, h3 {
+    font-family: $font-display;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+// ============================================
+// FORM SECTION (.add)
+// ============================================
+.add {
+    max-width: 560px;
+    margin: 48px auto 40px;
+    background: $bg-form;
+    border-radius: $border-radius-lg;
+    padding: 36px 40px;
+    box-shadow: $shadow-md;
+    border: 1px solid $border-color;
+
+    h2 {
+        font-size: 1.5rem;
+        color: $primary-dark;
+        margin-bottom: 28px;
+        padding-bottom: 16px;
+        border-bottom: 2px solid $border-color;
+
+        span {
+            color: $accent;
+        }
+    }
+
+    form {
+        width: 100%;
+        margin: 0;
+    }
+
+    p {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+        gap: 12px;
+
+        label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: $text-secondary;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            min-width: 90px;
+        }
+    }
+
+    // All text/email/number inputs
+    input[type="text"],
+    input[type="email"],
+    input[type="number"] {
+        flex: 1;
+        padding: 10px 14px;
+        border: 1.5px solid $border-color;
+        border-radius: $border-radius-sm;
+        font-family: $font-body;
+        font-size: 0.95rem;
+        color: $text-primary;
+        background: $bg-main;
+        transition: $transition;
+        width: 100%;
+
+        &:focus {
+            outline: none;
+            border-color: $primary-light;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba($primary-light, 0.15);
+        }
+
+        &::placeholder {
+            color: $text-light;
+        }
+    }
+
+    input[type="number"] {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    // Radio buttons for gender
+    .gender {
+        margin-right: 0;
+
+        input[type="radio"] {
+            accent-color: $primary;
+            margin-right: 6px;
+        }
+    }
+
+    .email, .age {
+        margin-right: 0;
+    }
+
+    // Submit button
+    input[type="submit"] {
+        width: 100%;
+        margin: 20px 0 0;
+        padding: 12px 24px;
+        background: linear-gradient(135deg, $primary, $primary-light);
+        color: #fff;
+        border: none;
+        border-radius: $border-radius-md;
+        font-family: $font-display;
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+        transition: $transition;
+        box-shadow: 0 4px 15px rgba($primary, 0.3);
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba($primary, 0.4);
+            background: linear-gradient(135deg, $primary-dark, $primary);
+        }
+
+        &:active {
+            transform: translateY(0);
+        }
+    }
+}
+
+// ============================================
+// SEARCH BAR
+// ============================================
+#search,
+input[type="text"]#search,
+input[placeholder="Search for employee"] {
+    display: block;
+    margin: 0 auto 40px;
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 20px 12px 44px;
+    border: 1.5px solid $border-color;
+    border-radius: $border-radius-xl;
+    font-family: $font-body;
+    font-size: 0.95rem;
+    background: $bg-card url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236c757d' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") no-repeat 16px center;
+    transition: $transition;
+    box-shadow: $shadow-sm;
+
+    &:focus {
+        outline: none;
+        border-color: $primary-light;
+        box-shadow: 0 0 0 3px rgba($primary-light, 0.15);
+    }
+}
+
+// ============================================
+// EMPLOYEES LIST SECTION
+// ============================================
+#list {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+
+    // Section title
+    h2 {
+        font-size: 1.75rem;
+        color: $primary-dark;
+        margin-bottom: 32px;
+        text-align: center;
+
+        &::after {
+            content: '';
+            display: block;
+            width: 48px;
+            height: 3px;
+            background: linear-gradient($accent, $accent-light);
+            border-radius: 2px;
+            margin: 10px auto 0;
+        }
+    }
+
+    li {
+        list-style: none;
+        display: inline-block;
+        width: 25%;
+        padding: 10px;
+        vertical-align: top;
+
+        // Employee card
+        .user-flex-container {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            background: $bg-card;
+            border-radius: $border-radius-md;
+            padding: 20px;
+            box-shadow: $shadow-sm;
+            border: 1px solid $border-color;
+            transition: $transition;
+
+            &:hover {
+                box-shadow: $shadow-md;
+                transform: translateY(-3px);
+                border-color: rgba($primary-light, 0.3);
+            }
+        }
+
+        .user-container {
+            flex-shrink: 0;
+
+            img {
+                width: 60px;
+                height: 60px;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 3px solid $border-color;
+                background-color: #e9ecef;
+                transition: $transition;
+            }
+        }
+
+        .user-flex-container:hover .user-container img {
+            border-color: $primary-light;
+        }
+
+        .user-text-container {
+            flex: 1;
+            min-width: 0;
+
+            p {
+                margin: 0 0 3px;
+                font-size: 0.875rem;
+                color: $text-secondary;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+
+                strong {
+                    color: $text-primary;
+                    font-weight: 600;
+                }
+
+                &:first-child {
+                    font-size: 1rem;
+                    font-weight: 700;
+                    color: $text-primary;
+                    font-family: $font-display;
+                    margin-bottom: 6px;
+                }
+            }
+
+            // Buttons container
+            .buttons {
+                display: flex;
+                gap: 8px;
+                margin-top: 12px;
+            }
+
+            form {
+                display: inline;
+
+                input[type="submit"] {
+                    cursor: pointer;
+                    border: none;
+                    padding: 6px 14px;
+                    border-radius: $border-radius-sm;
+                    font-family: $font-body;
+                    font-size: 0.8rem;
+                    font-weight: 600;
+                    transition: $transition;
+                    letter-spacing: 0.02em;
+                }
+            }
+
+            .edit {
+                margin-right: 0;
+
+                input[type="submit"] {
+                    background: rgba($primary, 0.1);
+                    color: $primary-dark;
+
+                    &:hover {
+                        background: $primary;
+                        color: #fff;
+                        box-shadow: 0 3px 10px rgba($primary, 0.3);
+                        transform: translateY(-1px);
+                    }
+                }
+            }
+
+            .delete {
+                input[type="submit"] {
+                    background: rgba(#e63946, 0.08);
+                    color: #e63946;
+
+                    &:hover {
+                        background: #e63946;
+                        color: #fff;
+                        box-shadow: 0 3px 10px rgba(#e63946, 0.3);
+                        transform: translateY(-1px);
+                    }
+                }
+            }
+        }
+    }
+}
+
+// ============================================
+// EDIT PAGE (#edit)
+// ============================================
+#edit {
+    max-width: 560px;
+    margin: 48px auto;
+    background: $bg-form;
+    border-radius: $border-radius-lg;
+    padding: 36px 40px;
+    box-shadow: $shadow-md;
+    border: 1px solid $border-color;
+
+    h2 {
+        font-size: 1.5rem;
+        color: $primary-dark;
+        margin-bottom: 28px;
+        padding-bottom: 16px;
+        border-bottom: 2px solid $border-color;
+    }
+
+    p {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+        gap: 12px;
+
+        label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: $text-secondary;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            min-width: 90px;
+        }
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"] {
+        flex: 1;
+        padding: 10px 14px;
+        border: 1.5px solid $border-color;
+        border-radius: $border-radius-sm;
+        font-family: $font-body;
+        font-size: 0.95rem;
+        color: $text-primary;
+        background: $bg-main;
+        transition: $transition;
+        width: 100%;
+
+        &:focus {
+            outline: none;
+            border-color: $primary-light;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba($primary-light, 0.15);
+        }
+    }
+
+    input[type="number"] {
+        width: 100%;
+    }
+
+    .email { margin-right: 0; }
+    .age   { margin-right: 0; }
+    .gender {
+        margin-right: 0;
+        input[type="radio"] {
+            accent-color: $primary;
+            margin-right: 6px;
+        }
+    }
+
+    input[type="submit"] {
+        width: 100%;
+        margin: 20px 0 0;
+        padding: 12px 24px;
+        background: linear-gradient(135deg, $primary, $primary-light);
+        color: #fff;
+        border: none;
+        border-radius: $border-radius-md;
+        font-family: $font-display;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: $transition;
+        box-shadow: 0 4px 15px rgba($primary, 0.3);
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba($primary, 0.4);
+        }
+    }
+
+    a {
+        display: inline-block;
+        margin-top: 16px;
+        color: $primary;
+        font-size: 0.9rem;
+        font-weight: 500;
+
+        &:hover {
+            text-decoration: underline;
+            color: $primary-dark;
+        }
+    }
+}
+
+// ============================================
+// UTILITY
+// ============================================
+.block {
+    display: block;
+}
+
+// ============================================
+// RESPONSIVE
+// ============================================
+@media (max-width: 1100px) {
+    #list li {
+        width: 33.333%;
+    }
+}
+
+@media (max-width: 760px) {
+    #list li {
+        width: 50%;
+    }
+
+    .add, #edit {
+        margin: 24px 16px;
+        padding: 24px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    #list li {
+        width: 100%;
+    }
+}

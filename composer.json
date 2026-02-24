@@ -1,0 +1,7 @@
+{
+    "name": "michal/employee-manager",
+    "description": "Employee management system - PHP & XML",
+    "require": {
+        "php": ">=8.0"
+    }
+}
